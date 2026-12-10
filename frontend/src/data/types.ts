@@ -18,6 +18,8 @@ export type ModuleMeta = {
   actions: string[]
   actionTargets: Record<string, string>
   hold?: { action: string; source: string; match_field: string; source_status: string; message: string } | null
+  /** 动作成功落盘后额外写入的字段，例如报告签出、归档回执。 */
+  actionEffects?: Record<string, Record<string, string | number>>
   metrics: string[]
 }
 
@@ -31,6 +33,10 @@ export type PageResult = {
 export type ActionResult = {
   ok: boolean
   message: string
+  /** 操作真正落盘后，相关记录的当前状态，供详情页与待办直接采用，不再依赖本地缓存。 */
+  rows?: EntryRow[]
+  /** 本次动作是否已经持久化；拒写时为 false，界面不得展示成已确认。 */
+  persisted?: boolean
 }
 
 export type OverviewResult = {

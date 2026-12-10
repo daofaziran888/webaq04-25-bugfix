@@ -12,7 +12,7 @@
       <header class="app-head">
         <span class="head-desc">登记光缆区段与杆塔信息，管理光时域测试与故障定位，生成巡线报告与统计。</span>
       </header>
-      <RouterView :key="$route.path" />
+      <RouterView :key="$route.fullPath" />
     </main>
   </div>
 </template>

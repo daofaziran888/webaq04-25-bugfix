@@ -7,7 +7,14 @@ export const OPERATION_TERM = "登记归档"
 export const FIELDS = ["档案编号", "归档日期", "档案类型", "登记编号", "负责人", "生效版本", "附注"]
 export const REQUIRED_FIELDS = ["档案编号", "归档日期", "档案类型"]
 export const STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
-export const ACTION_RULES: Record<string, string> = {"登记归档": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}
+export const ACTION_RULES: Record<string, string> = {
+  "登记归档": "已确认",
+  "受理归档": "已确认",
+  "退回补签": "已撤回",
+  "回送签出": "待确认",
+  "提交确认": "待确认",
+  "撤回记录": "已撤回",
+}
 
 export function validate(values: Record<string, string>): string[] {
   return REQUIRED_FIELDS.filter((field) => !values[field]?.trim())
